@@ -1,10 +1,22 @@
+import { useEffect } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { fetchTodos } from "../features/todos/todosSlice.js"
+import AddTodoForm from "../components/AddTodoForm.jsx"
+import TodoList from "../components/TodoList.jsx"
+
 
 import '../assets/CSS/App.css'
 import '../assets/CSS/corner.css'
 import '../assets/JS/main.js'
 import '../assets/JS/time.js'
 
-function App() {
+function Todos() {
+ const dispatch = useDispatch()
+    const todos = useSelector(state => state.todos.items)
+
+    useEffect(() => {
+        dispatch(fetchTodos())
+    }, [dispatch])
 
   return (
     <>
@@ -45,12 +57,15 @@ function App() {
     </h1>
   </div>
   <div id="form">
-    <form>
-      <input className="todo-input" type="text" placeholder="Add a task." />
-      <button className="todo-btn" type="submit">
-        I Got This!
-      </button>
-    </form>
+    {/* <form> */}
+      {/* <input className="todo-input" type="text" placeholder="Add a task." /> */}
+
+        <AddTodoForm />
+
+      {/* <button className="todo-btn" type="submit"> */}
+        {/* I Got This!
+      </button> */}
+    {/* </form> */}
   </div>
   {/* div for top left corner */}
   <div className="version">
@@ -94,7 +109,10 @@ function App() {
       </p>
     </div>
     <div id="myUnOrdList">
-      <ul className="todo-list">
+        <TodoList todos={todos} />
+      {/* <ul className="todo-list"> */}
+        
+
         {/* (Basic Format)
       <div class="todo">
           items added to this list:
@@ -102,7 +120,7 @@ function App() {
           <button>delete</button>
           <button>check</button>
       </div> */}
-      </ul>
+      {/* </ul> */}
     </div>
   </div>
       {/* <script src="./assets/JS/main.js" type="text/javascript"> </script>
@@ -113,4 +131,4 @@ function App() {
   )
 }
 
-export default App
+export default Todos
